@@ -276,7 +276,8 @@ static void DisplayLinks(Delegate& delegate,
             float highLightFactor = factor * (highlightCons ? 2.0f : 1.f);
             for (int pass = 0; pass < 2; pass++)
             {
-                drawList->AddPolyline(pts.data(), ptCount, pass ? col : 0xFF000000, false, (pass ? options.mLineThickness : (options.mLineThickness * 1.5f)) * highLightFactor);
+                drawList->AddPolyline(pts.data(), ptCount, pass ? col : 0xFF000000,
+                    (pass ? options.mLineThickness : (options.mLineThickness * 1.5f)) * highLightFactor, ImDrawFlags_None);
             }
         }
     }
@@ -878,7 +879,7 @@ void Show(Delegate& delegate, const Options& options, ViewState& viewState, bool
         // Focus rectangle
         if (ImGui::IsWindowFocused())
         {
-           drawList->AddRect(regionRect.Min, regionRect.Max, options.mFrameFocus, 1.f, 0, 2.f);
+           drawList->AddRect(regionRect.Min, regionRect.Max, options.mFrameFocus, 1.f, 2.f, ImDrawFlags_None);
         }
 
         drawList->ChannelsSetCurrent(1); // Background
